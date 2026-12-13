@@ -45,3 +45,8 @@ Route::get('/ekspedisi', [EkspedisiController::class, 'index'])->name('ekspedisi
 
 
     Route::resource('ekspedisi', EkspedisiController::class)->except(['index', 'show']);
+
+// Endpoint API untuk praktikum deployment (tanpa login)
+Route::get('/api/ekspedisi', function () {
+    return \App\Models\Ekspedisi::all();
+});
